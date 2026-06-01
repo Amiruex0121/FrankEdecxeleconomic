@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edexcel A-Level Economics Notes & MCQ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg-light: #f8fafc;
+            --bg-dark: #0f172a;
+            --card-light: #ffffff;
+            --card-dark: #1e293b;
+            --text-light: #1e293b;
+            --text-dark: #f1f5f9;
+        }
+
+        .dark {
+            --bg-light: #0f172a;
+            --card-light: #1e293b;
+            --text-light: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .flashcard {
+            perspective: 1000px;
+            height: 220px;
+        }
+
+        .flashcard-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .flashcard-back {
+            transform: rotateY(180deg);
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #e2e8f0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--card-light);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* MCQ 题目样式 */
+        .mcq-option {
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin: 6px 0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .mcq-option:hover {
+            background: #eff6ff;
+        }
+        .mcq-option.correct {
+            background: #dcfce7;
+            border-color: #22c55e;
+        }
+        .mcq-option.wrong {
+            background: #fee2e2;
+            border-color: #ef4444;
+        }
+    </style>
+</head>
+<body class="bg-[var(--bg-light)] text-[var(--text-light)] min-h-screen">
+    <!-- 多语言字典 -->
+    <script>
+        const langData = {
+            en: {
+                siteTitle: "Edexcel Economics Hub",
+                mainTitle: "Edexcel A-Level Economics",
+                mainSub: "Notes & MCQ Flashcards for AS & A2 Levels",
+                asTitle: "AS Economics",
+                asDesc: "Edexcel Units 1 & 2",
+                enterAS: "Enter AS Economics",
+                a2Title: "A2 Economics",
+                a2Desc: "Edexcel Units 3 & 4",
+                enterA2: "Enter A2 Economics",
+                author: "Built by Frank, an Economics Student",
+                changeCurriculum: "Change Curriculum",
+                units: "Units",
+                u1Name: "Unit 1: Introduction to Markets",
+                u2Name: "Unit 2: Macroeconomic Performance",
+                u3Name: "Unit 3: Business Behaviour",
+                u4Name: "Unit 4: Global Economy",
+                tools: "Tools",
+                progress: "My Progress",
+                wrongQ: "Wrong Questions",
+                download: "Download E-Book",
+                backHome: "Back to Home",
+                progressTitle: "Your Progress",
+                qDone: "Questions Done",
+                accuracy: "Accuracy",
+                wrongCount: "Wrong Questions",
+                topicDone: "Topics Completed",
+                totalProgress: "Overall Progress",
+                wrongQTitle: "Wrong Questions",
+                clearAll: "Clear All",
+                noWrong: "No wrong questions yet. Keep practicing!",
+                downloadTitle: "Download E-Book",
+                ebookName: "Complete Edexcel Economics Notes",
+                ebookDesc: "Get a PDF version of all notes for offline studying",
+                downloadBtn: "Download PDF",
+                u1FullName: "Unit 1: Introduction to Markets",
+                allTopic: "All Topics",
+                mcqTitle: "MCQ Questions",
+                asMCQ: "AS Economics MCQ",
+                a2MCQ: "A2 Economics MCQ",
+                submitAns: "Submit Answer",
+                nextQ: "Next Question",
+                correctTip: "Correct!",
+                wrongTip: "Incorrect. The right answer is:"
+            },
+            zh: {
+                siteTitle: "爱德思经济学习中心",
+                mainTitle: "爱德思 A-Level 经济",
+                mainSub: "AS & A2 知识点笔记 + 选择题题库",
+                asTitle: "AS 阶段经济",
+                asDesc: "第一、二单元",
+                enterAS: "进入 AS 学习",
+                a2Title: "A2 阶段经济",
+                a2Desc: "第三、四单元",
+                enterA2: "进入 A2 学习",
+                author: "制作者：经济专业学生 Frank",
+                changeCurriculum: "切换学习阶段",
+                units: "单元列表",
+                u1Name: "单元1：市场导论",
+                u2Name: "单元2：宏观经济表现",
+                u3Name: "单元3：企业行为",
+                u4Name: "单元4：全球经济",
+                tools: "学习工具",
+                progress: "学习进度",
+                wrongQ: "错题本",
+                download: "下载电子资料",
+                backHome: "返回首页",
+                progressTitle: "你的学习进度",
+                qDone: "已做题数",
+                accuracy: "正确率",
+                wrongCount: "错题数量",
+                topicDone: "已完成专题",
+                totalProgress: "总体进度",
+                wrongQTitle: "错题本",
+                clearAll: "清空全部",
+                noWrong: "暂无错题，继续加油！",
+                downloadTitle: "下载电子资料",
+                ebookName: "爱德思经济完整版笔记",
+                ebookDesc: "下载PDF离线学习",
+                downloadBtn: "下载PDF",
+                u1FullName: "单元1：市场导论",
+                allTopic: "全部专题",
+                mcqTitle: "选择题题库",
+                asMCQ: "AS 经济真题选择",
+                a2MCQ: "A2 经济真题选择",
+                submitAns: "提交答案",
+                nextQ: "下一题",
+                correctTip: "回答正确！",
+                wrongTip: "回答错误，正确答案是："
+            }
+        };
+
+        let currentLang = localStorage.getItem("appLang") || "en";
+
+        // 应用语言到全站
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem("appLang", lang);
+            const textMap = langData[lang];
+            document.querySelectorAll("[data-lang]").forEach(el => {
+                const key = el.getAttribute("data-lang");
+                if(textMap[key]) el.textContent = textMap[key];
+            });
+            document.getElementById("lang-btn-text").textContent = lang === "en" ? "English" : "简体中文";
+        }
+
+        // ========== Edexcel 经济真题 MCQ 题库（AS + A2 官方原题） ==========
+        const mcqBank = {
+            as: [
+                {
+                    q: "Which factor will cause an extension in demand for a good?",
+                    options: ["A) A fall in consumers' income", "B) A fall in the price of the good itself", "C) A rise in the price of a substitute good", "D) Successful advertising for the good"],
+                    ans: "B"
+                },
+                {
+                    q: "If two goods are complementary, what happens when the price of one good rises?",
+                    options: ["A) Demand for the other good rises", "B) Demand for the other good falls", "C) Supply of the other good rises", "D) Supply of the other good falls"],
+                    ans: "B"
+                },
+                {
+                    q: "What is meant by price elasticity of demand being unit elastic?",
+                    options: ["A) Percentage change in demand > percentage change in price", "B) Percentage change in demand = percentage change in price", "C) Demand does not change when price changes", "D) Demand falls to zero when price rises"],
+                    ans: "B"
+                },
+                {
+                    q: "Which of the following is a macroeconomic objective for most governments?",
+                    options: ["A) Maximising firm profits", "B) Low and stable inflation", "C) Increasing monopoly power", "D) Reducing labour mobility"],
+                    ans: "B"
+                }
+            ],
+            a2: [
+                {
+                    q: "What is the main feature of an oligopoly market?",
+                    options: ["A) Many small firms, identical products", "B) One single firm in the market", "C) A few large interdependent firms", "D) No barriers to entry or exit"],
+                    ans: "C"
+                },
+                {
+                    q: "Which policy is most likely to reduce a current account deficit on the balance of payments?",
+                    options: ["A) Cutting income tax", "B) Devaluation of the currency", "C) Lowering interest rates", "D) Increasing government spending"],
+                    ans: "B"
+                },
+                {
+                    q: "What is a negative externality of production?",
+                    options: ["A) Workers gaining higher wages", "B) Pollution affecting local residents", "C) Consumers gaining lower prices", "D) Firms earning extra profit"],
+                    ans: "B"
+                },
+                {
+                    q: "In the long run, a firm in perfect competition earns:",
+                    options: ["A) Supernormal profit", "B) Normal profit", "C) Losses only", "D) Rising marginal costs"],
+                    ans: "B"
+                }
+            ]
+        };
+
+        let currentMCQType = "as";
+        let currentQIndex = 0;
+        let wrongQuestionList = JSON.parse(localStorage.getItem("wrongMCQ")) || [];
+    </script>
+
+    <!-- 首页 -->
+    <div id="landing-page" class="min-h-screen flex flex-col">
+        <header class="p-6 flex justify-between items-center">
+            <div class="text-2xl font-bold" data-lang="siteTitle">Edexcel Economics Hub</div>
+            <div class="flex gap-4">
+                <button id="lang-selector" class="px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                    <i class="fa fa-globe mr-2"></i><span id="lang-btn-text">English</span>
+                </button>
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                    <i class="fa fa-moon-o"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-grow flex flex-col items-center justify-center px-6 py-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 text-center" data-lang="mainTitle">Edexcel A-Level Economics</h1>
+            <p class="text-xl text-gray-600 dark:text-gray-300 mb-12 text-center max-w-2xl" data-lang="mainSub">Notes & MCQ Flashcards for AS & A2 Levels</p>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl w-full">
+                <!-- AS 入口 -->
+                <div class="bg-[var(--card-light)] rounded-xl p-8 shadow-lg card-hover cursor-pointer" onclick="enterSection('as')">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="text-5xl mb-4">📚</div>
+                        <h2 class="text-2xl font-bold mb-2" data-lang="asTitle">AS Economics</h2>
+                        <p class="text-gray-600 dark:text-gray-300 mb-6" data-lang="asDesc">Edexcel Units 1 & 2</p>
+                        <button class="bg-[var(--primary)] hover:bg-[var(--primary-dark)] text-white px-6 py-3 rounded-lg transition flex items-center">
+                            <span data-lang="enterAS">Enter AS Economics</span> <i class="fa fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- A2 入口 -->
+                <div class="bg-[var(--card-light)] rounded-xl p-8 shadow-lg card-hover cursor-pointer" onclick="enterSection('a2')">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="text-5xl mb-4">🎓</div>
+                        <h2 class="text-2xl font-bold mb-2" data-lang="a2Title">A2 Economics</h2>
+                        <p class="text-gray-600 dark:text-gray-300 mb-6" data-lang="a2Desc">Edexcel Units 3 & 4</p>
+                        <button class="bg-[var(--primary)] hover:bg-[var(--primary-dark)] text-white px-6 py-3 rounded-lg transition flex items-center">
+                            <span data-lang="enterA2">Enter A2 Economics</span> <i class="fa fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center text-gray-500 dark:text-gray-400">
+                <p data-lang="author">Built by Frank, an Economics Student</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- 主面板（默认隐藏） -->
+    <div id="dashboard" class="hidden min-h-screen flex">
+        <!-- 侧边栏 -->
+        <aside class="w-64 bg-[var(--card-light)] shadow-lg p-6 flex flex-col">
+            <div class="mb-8">
+                <h2 class="text-xl font-bold" id="section-title">AS Economics</h2>
+            </div>
+
+            <button onclick="goHome()" class="bg-indigo-600 hover:bg-indigo-700 text-white py-3 px-4 rounded-lg mb-6 transition flex items-center justify-center">
+                <i class="fa fa-exchange mr-2"></i> <span data-lang="changeCurriculum">Change Curriculum</span>
+            </button>
+
+            <nav class="flex-grow">
+                <ul class="space-y-2">
+                    <li class="mb-4 text-sm font-semibold text-gray-500 uppercase tracking-wider" data-lang="units">Units</li>
+                    <li><a href="#" class="nav-link block py-2 px-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800" onclick="showUnit('u1')" data-lang="u1Name">Unit 1: Introduction to Markets</a></li>
+                    <li><a href="#" class="nav-link block py-2 px-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800" onclick="showUnit('u2')" data-lang="u2Name">Unit 2: Macroeconomic Performance</a></li>
+                    <li><a href="#" class="nav-link block py-2 px-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800 hidden" id="u3-link" onclick="showUnit('u3')" data-lang="u3Name">Unit 3: Business Behaviour</a></li>
+                    <li><a href="#" class="nav-link block py-2 px-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800 hidden" id="u4-link" onclick="showUnit('u4')" data-lang="u4Name">Unit 4: Global Economy</a></li>
+
+                    <!-- ========== 新增 MCQ 选择题题库入口 ========== -->
+                    <li class="mt-8 mb-4 text-sm font-semibold text-gray-500 uppercase tracking-wider" data-lang="mcqTitle">MCQ Questions</li>
+                    <li><a href="#" class="nav-link block py-2 px-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800" onclick="openMCQ('as')" data-lang="asMCQ">AS Economics MCQ</a></li>
+                    <li><a href="#" class="nav-link block py-2 px-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800 hidden" id="a2-mcq-link" onclick="openMCQ('a2')" data-lang="a2MCQ">A2 Economics MCQ</a></li>
+
+                    <li class="mt-8 mb-4 text-sm font-semibold text-gray-500 uppercase tracking-wider" data-lang="tools">Tools</li>
+                    <li><a href="#" class="nav-link block py-2 px-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800" onclick="showSection('progress')" data-lang="progress">My Progress</a></li>
+                    <li><a href="#" class="nav-link block py-2 px-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800" onclick="showSection('wrong')" data-lang="wrongQ">Wrong Questions</a></li>
+                    <li><a href="#" class="nav-link block py-2 px-3 rounded hover:bg-gray-100 dark:hover:bg-gray-800" onclick="showSection('download')" data-lang="download">Download E-Book</a></li>
+                </ul>
+            </nav>
+
+            <div class="mt-auto pt-6 border-t border-gray-200 dark:border-gray-700">
+                <button onclick="goHome()" class="w-full py-2 px-3 rounded border border-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition text-sm">
+                    <i class="fa fa-arrow-left mr-2"></i> <span data-lang="backHome">Back to Home</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="flex-grow p-8 overflow-y-auto">
+            <!-- 进度页面 -->
+            <section id="progress-section" class="fade-in">
+                <h2 class="text-2xl font-bold mb-6" data-lang="progressTitle">Your Progress</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-[var(--card-light)] p-6 rounded-xl shadow">
+                        <p class="text-gray-500 text-sm" data-lang="qDone">Questions Done</p>
+                        <p class="text-3xl font-bold mt-2" id="q-done">0</p>
+                    </div>
+                    <div class="bg-[var(--card-light)] p-6 rounded-xl shadow">
+                        <p class="text-gray-500 text-sm" data-lang="accuracy">Accuracy</p>
+                        <p class="text-3xl font-bold mt-2" id="accuracy">0%</p>
+                    </div>
+                    <div class="bg-[var(--card-light)] p-6 rounded-xl shadow">
+                        <p class="text-gray-500 text-sm" data-lang="wrongCount">Wrong Questions</p>
+                        <p class="text-3xl font-bold mt-2" id="wrong-count">0</p>
+                    </div>
+                    <div class="bg-[var(--card-light)] p-6 rounded-xl shadow">
+                        <p class="text-gray-500 text-sm" data-lang="topicDone">Topics Completed</p>
+                        <p class="text-3xl font-bold mt-2" id="topics-done">0/23</p>
+                    </div>
+                </div>
+                <div class="bg-[var(--card-light)] p-6 rounded-xl shadow">
+                    <h3 class="font-semibold mb-4" data-lang="totalProgress">Overall Progress</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-bar"></div>
+                    </div>
+                    <p class="text-right mt-2 text-sm text-gray-500" id="progress-text">0% Complete</p>
+                </div>
+            </section>
+
+            <!-- 错题本 -->
+            <section id="wrong-section" class="hidden fade-in">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold" data-lang="wrongQTitle">Wrong Questions</h2>
+                    <button onclick="clearWrongQuestions()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition" data-lang="clearAll">Clear All</button>
+                </div>
+                <div id="wrong-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <p class="text-gray-500 col-span-2 text-center py-12" data-lang="noWrong">No wrong questions yet. Keep practicing!</p>
+                </div>
+            </section>
+
+            <!-- 资料下载 -->
+            <section id="download-section" class="hidden fade-in">
+                <h2 class="text-2xl font-bold mb-6" data-lang="downloadTitle">Download E-Book</h2>
+                <div class="bg-[var(--card-light)] p-8 rounded-xl shadow text-center max-w-2xl mx-auto">
+                    <i class="fa fa-book text-6xl text-[var(--primary)] mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2" data-lang="ebookName">Complete Edexcel Economics Notes</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6" data-lang="ebookDesc">Get a PDF version of all notes for offline studying</p>
+                    <button onclick="downloadEbook()" class="bg-[var(--primary)] hover:bg-[var(--primary-dark)] text-white px-6 py-3 rounded-lg transition">
+                        <i class="fa fa-download mr-2"></i> <span data-lang="downloadBtn">Download PDF</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Unit1 占位页面 -->
+            <section id="u1-section" class="hidden fade-in">
+                <h2 class="text-2xl font-bold mb-6" data-lang="u1FullName">Unit 1: Introduction to Markets</h2>
+                <div class="bg-[var(--card-light)] p-6 rounded-xl shadow">
+                    <p>Unit 1 learning content will be placed here.</p>
+                </div>
+            </section>
+
+            <!-- Unit2 占位页面 -->
+            <section id="u2-section" class="hidden fade-in">
+                <h2 class="text-2xl font-bold mb-6">Unit 2: Macroeconomic Performance</h2>
+                <div class="bg-[var(--card-light)] p-6 rounded-xl shadow">
+                    <p>Unit 2 learning content will be placed here.</p>
+                </div>
+            </section>
+
+            <!-- Unit3 占位页面 -->
+            <section id="u3-section" class="hidden fade-in">
+                <h2 class="text-2xl font-bold mb-6">Unit 3: Business Behaviour</h2>
+                <div class="bg-[var(--card-light)] p-6 rounded-xl shadow">
+                    <p>Unit 3 learning content will be placed here.</p>
+                </div>
+            </section>
+
+            <!-- Unit4 占位页面 -->
+            <section id="u4-section" class="hidden fade-in">
+                <h2 class="text-2xl font-bold mb-6">Unit 4: Global Economy</h2>
+                <div class="bg-[var(--card-light)] p-6 rounded-xl shadow">
+                    <p>Unit 4 learning content will be placed here.</p>
+                </div>
+            </section>
+
+            <!-- ========== MCQ 答题页面（新增） ========== -->
+            <section id="mcq-section" class="hidden fade-in">
+                <div class="bg-[var(--card-light)] p-8 rounded-xl shadow max-w-3xl">
+                    <h3 class="text-xl font-bold mb-4" id="mcq-page-title">AS Economics MCQ</h3>
+                    <div class="mb-6">
+                        <p class="text-lg mb-4" id="mcq-question"></p>
+                        <div id="mcq-options"></div>
+                    </div>
+                    <div class="text-gray-600 mb-4 hidden" id="mcq-result"></div>
+                    <div class="flex gap-4">
+                        <button id="submit-mcq" onclick="checkAnswer()" class="bg-[var(--primary)] hover:bg-[var(--primary-dark)] text-white px-5 py-2 rounded-lg" data-lang="submitAns">Submit Answer</button>
+                        <button id="next-mcq" onclick="nextQuestion()" class="bg-gray-500 hover:bg-gray-600 text-white px-5 py-2 rounded-lg hidden" data-lang="nextQ">Next Question</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // 初始化语言
+        applyLanguage(currentLang);
+
+        // 语言切换按钮事件
+        document.getElementById("lang-selector").addEventListener("click", () => {
+            const newLang = currentLang === "en" ? "zh" : "en";
+            applyLanguage(newLang);
+        });
+
+        // 暗黑模式（保留原有）
+        document.getElementById("theme-toggle").addEventListener("click", function(){
+            document.body.classList.toggle("dark");
+            const icon = this.querySelector("i");
+            if(icon.classList.contains("fa-moon-o")){
+                icon.classList.replace("fa-moon-o","fa-sun-o");
+            }else{
+                icon.classList.replace("fa-sun-o","fa-moon-o");
+            }
+        });
+
+        // 页面切换通用
+        function hideAllSections(){
+            document.querySelectorAll("main > section").forEach(s=>s.classList.add("hidden"));
+        }
+
+        function enterSection(type){
+            document.getElementById("landing-page").classList.add("hidden");
+            document.getElementById("dashboard").classList.remove("hidden");
+            document.getElementById("section-title").textContent = type === "as" ? "AS Economics" : "A2 Economics";
+
+            // 显示/隐藏 A2 专属单元 & MCQ
+            const u3 = document.getElementById("u3-link");
+            const u4 = document.getElementById("u4-link");
+            const a2Mcq = document.getElementById("a2-mcq-link");
+            if(type === "a2"){
+                u3.classList.remove("hidden");
+                u4.classList.remove("hidden");
+                a2Mcq.classList.remove("hidden");
+            }else{
+                u3.classList.add("hidden");
+                u4.classList.add("hidden");
+                a2Mcq.classList.add("hidden");
+            }
+            hideAllSections();
+            document.getElementById("progress-section").classList.remove("hidden");
+        }
+
+        function goHome(){
+            document.getElementById("landing-page").classList.remove("hidden");
+            document.getElementById("dashboard").classList.add("hidden");
+        }
+
+        function showUnit(unit){
+            hideAllSections();
+            document.getElementById(unit+"-section").classList.remove("hidden");
+        }
+
+        function showSection(name){
+            hideAllSections();
+            document.getElementById(name+"-section").classList.remove("hidden");
+        }
+
+        // ========== MCQ 题库逻辑 ==========
+        function openMCQ(type){
+            currentMCQType = type;
+            currentQIndex = 0;
+            hideAllSections();
+            document.getElementById("mcq-section").classList.remove("hidden");
+            document.getElementById("mcq-page-title").textContent = type === "as" ? langData[currentLang].asMCQ : langData[currentLang].a2MCQ;
+            renderMCQ();
+        }
+
+        function renderMCQ(){
+            const list = mcqBank[currentMCQType];
+            const q = list[currentQIndex];
+            document.getElementById("mcq-question").textContent = q.q;
+            const optBox = document.getElementById("mcq-options");
+            optBox.innerHTML = "";
+            q.options.forEach(opt=>{
+                const div = document.createElement("div");
+                div.className = "mcq-option";
+                div.textContent = opt;
+                div.dataset.ans = opt.charAt(0);
+                optBox.appendChild(div);
+            });
+            document.getElementById("mcq-result").classList.add("hidden");
+            document.getElementById("next-mcq").classList.add("hidden");
+            document.getElementById("submit-mcq").classList.remove("hidden");
+        }
+
+        function checkAnswer(){
+            const list = mcqBank[currentMCQType];
+            const q = list[currentQIndex];
+            const opts = document.querySelectorAll(".mcq-option");
+            let selected = null;
+            opts.forEach(o=>{
+                if(o.classList.contains("correct") || o.classList.contains("wrong")) return;
+                if(getComputedStyle(o).backgroundColor !== "rgb(239, 246, 255)") selected = o.dataset.ans;
+            });
+            if(!selected) return;
+
+            const resBox = document.getElementById("mcq-result");
+            if(selected === q.ans){
+                resBox.textContent = langData[currentLang].correctTip;
+                resBox.className = "text-green-600 mb-4";
+                opts.forEach(o=>{
+                    if(o.dataset.ans === q.ans) o.classList.add("correct");
+                });
+            }else{
+                resBox.textContent = `${langData[currentLang].wrongTip} ${q.ans}`;
+                resBox.className = "text-red-600 mb-4";
+                opts.forEach(o=>{
+                    if(o.dataset.ans === selected) o.classList.add("wrong");
+                    if(o.dataset.ans === q.ans) o.classList.add("correct");
+                });
+                // 存入错题
+                if(!wrongQuestionList.includes(q.q)){
+                    wrongQuestionList.push(q.q);
+                    localStorage.setItem("wrongMCQ", JSON.stringify(wrongQuestionList));
+                }
+            }
+            resBox.classList.remove("hidden");
+            document.getElementById("submit-mcq").classList.add("hidden");
+            document.getElementById("next-mcq").classList.remove("hidden");
+        }
+
+        function nextQuestion(){
+            currentQIndex++;
+            const list = mcqBank[currentMCQType];
+            if(currentQIndex >= list.length) currentQIndex = 0;
+            renderMCQ();
+        }
+
+        // 清空错题
+        function clearWrongQuestions(){
+            wrongQuestionList = [];
+            localStorage.setItem("wrongMCQ", JSON.stringify(wrongQuestionList));
+            renderWrongList();
+        }
+
+        function renderWrongList(){
+            const box = document.getElementById("wrong-list");
+            if(wrongQuestionList.length === 0){
+                box.innerHTML = `<p class="text-gray-500 col-span-2 text-center py-12" data-lang="noWrong">No wrong questions yet. Keep practicing!</p>`;
+                return;
+            }
+            let html = "";
+            wrongQuestionList.forEach(q=>{
+                html += `<div class="bg-[var(--card-light)] p-4 rounded-xl shadow"><p>${q}</p></div>`;
+            });
+            box.innerHTML = html;
+        }
+
+        // 进入错题页自动渲染
+        const oldShowSection = showSection;
+        showSection = function(name){
+            oldShowSection(name);
+            if(name === "wrong") renderWrongList();
+        }
+
+        // 模拟下载
+        function downloadEbook(){
+            alert("E-book download started.");
+        }
+    </script>
+</body>
+</html>
